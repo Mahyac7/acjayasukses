@@ -39,12 +39,27 @@ jobs:
           SSH_KEY_PASSPHRASE: ${{ secrets.SSH_KEY_PASSPHRASE }}
         run: |
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_deploy
+          # Buang karakter CR dan spasi/enter di ujung yang sering ikut saat copy-paste
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' | sed -e 's/[[:space:]]*$//' > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
+          PASS=$(printf '%s' "$SSH_KEY_PASSPHRASE" | tr -d '\r\n')
+          # Diagnosis aman: hanya menampilkan baris header/footer dan jumlah baris, bukan isi key
+          echo "Header key : $(head -n1 ~/.ssh/id_deploy)"
+          echo "Footer key : $(tail -n1 ~/.ssh/id_deploy)"
+          echo "Jumlah baris: $(wc -l < ~/.ssh/id_deploy)"
+          echo "Terenkripsi : $(grep -c 'ENCRYPTED' ~/.ssh/id_deploy || true) (0 untuk format OpenSSH baru)"
+          echo "Panjang passphrase: ${#PASS}"
           # cPanel mewajibkan passphrase; hapus di runner supaya rsync tidak meminta input
-          if [ -n "$SSH_KEY_PASSPHRASE" ]; then
-            ssh-keygen -p -P "$SSH_KEY_PASSPHRASE" -N "" -f ~/.ssh/id_deploy >/dev/null
+          if ! ssh-keygen -p -P "$PASS" -N "" -f ~/.ssh/id_deploy >/dev/null 2>&1; then
+            # Mungkin key memang tanpa passphrase; cek apakah bisa dibaca tanpa passphrase
+            if ssh-keygen -y -P "" -f ~/.ssh/id_deploy >/dev/null 2>&1; then
+              echo "Key tidak memakai passphrase, lanjut."
+            else
+              echo "::error::Key tidak bisa dibuka. Periksa secret SSH_KEY_PASSPHRASE (harus sama persis dengan passphrase key) dan SSH_PRIVATE_KEY (harus utuh dari BEGIN sampai END)."
+              exit 1
+            fi
           fi
+          ssh-keygen -y -P "" -f ~/.ssh/id_deploy >/dev/null && echo "Key berhasil dibuka."
           # Host key server dipasang tetap (bukan ssh-keyscan saat deploy) agar tidak bisa dibelokkan ke server lain
           cat > ~/.ssh/known_hosts <<'KEYS'
           acjayasukses.com,103.185.53.120 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDAIG7e5zr5LJpl10cyKtKVipFQX0XkuRRbjVOji1F1yMVKjeutkzX5++Qn9KUMUxE43MJ0OkM20klimByvN/5wpOlQmIZT39R2G2hqKGFve9N9/+jfJVbOqKdciv7hjhtOFgA37o8lcTL4UtNPRMcRo9kiB4M3PAPrlceIjMTN8hqAqyBWY+0gfHU1fkdFistB+Lzba86zLkZyKKw98afVPCMnLZR5PQNCrfe+tuRwYYXi2Yu6/rhZ1tPIJrPpC2tJbTW2hP/3EFlRe6sQqSerds2nsM2LzduHddtHR3KfeZz2uGRylFDfftkbcV1J5vLe3jMwemRpAUVlP5wtJU6Bwtu+4DncqKRi1T0FQKJcvhy1UrWuhbiG50wi/Er6dEPUijmit5diZeqcBvdatKN6056Xovjho1FdS9TLxPWcYZLgqK5f9p7iiZLh8ojGWcizbFg8HlJJnYAfRDuE78zbjOSvAAM7O919d7EWpKyFa6oDm2JA++Mka/yvAI+ioWU=
