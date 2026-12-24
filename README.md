@@ -36,7 +36,7 @@ npm run dev          # terminal 2, lalu buka http://localhost:4321/admin/
 
 ## Publish ke hosting Dewaweb (cPanel)
 
-Setiap ada perubahan di branch `main` (termasuk dari panel admin), GitHub Actions otomatis build website dan meng-upload isi folder `dist/` ke hosting lewat rsync dan SSH. Workflow-nya ada di `.github/workflows/deploy.yml`.
+Setiap ada perubahan di branch `main` (termasuk dari panel admin), GitHub Actions otomatis build website dan meng-upload isi folder `dist/` ke hosting lewat SSH (arsip tar, karena server tanpa rsync). Workflow-nya ada di `.github/workflows/deploy.yml`.
 
 ### 1. Buat SSH key di cPanel
 
