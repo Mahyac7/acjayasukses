@@ -12,6 +12,10 @@ concurrency:
   group: deploy-dewaweb
   cancel-in-progress: false
 
+env:
+  SSH_HOST: acjayasukses.com
+  REMOTE_DIR: /home/rajaacco/acjayasukses.com/
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -29,13 +33,29 @@ jobs:
         env:
           ASTRO_TELEMETRY_DISABLED: 1
 
-      - name: Upload ke hosting via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          port: ${{ vars.FTP_PORT || 21 }}
-          local-dir: ./dist/
-          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+      - name: Siapkan SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KEY_PASSPHRASE: ${{ secrets.SSH_KEY_PASSPHRASE }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          # cPanel mewajibkan passphrase; hapus di runner supaya rsync tidak meminta input
+          if [ -n "$SSH_KEY_PASSPHRASE" ]; then
+            ssh-keygen -p -P "$SSH_KEY_PASSPHRASE" -N "" -f ~/.ssh/id_deploy >/dev/null
+          fi
+          # Host key server dipasang tetap (bukan ssh-keyscan saat deploy) agar tidak bisa dibelokkan ke server lain
+          cat > ~/.ssh/known_hosts <<'KEYS'
+          acjayasukses.com,103.185.53.120 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDAIG7e5zr5LJpl10cyKtKVipFQX0XkuRRbjVOji1F1yMVKjeutkzX5++Qn9KUMUxE43MJ0OkM20klimByvN/5wpOlQmIZT39R2G2hqKGFve9N9/+jfJVbOqKdciv7hjhtOFgA37o8lcTL4UtNPRMcRo9kiB4M3PAPrlceIjMTN8hqAqyBWY+0gfHU1fkdFistB+Lzba86zLkZyKKw98afVPCMnLZR5PQNCrfe+tuRwYYXi2Yu6/rhZ1tPIJrPpC2tJbTW2hP/3EFlRe6sQqSerds2nsM2LzduHddtHR3KfeZz2uGRylFDfftkbcV1J5vLe3jMwemRpAUVlP5wtJU6Bwtu+4DncqKRi1T0FQKJcvhy1UrWuhbiG50wi/Er6dEPUijmit5diZeqcBvdatKN6056Xovjho1FdS9TLxPWcYZLgqK5f9p7iiZLh8ojGWcizbFg8HlJJnYAfRDuE78zbjOSvAAM7O919d7EWpKyFa6oDm2JA++Mka/yvAI+ioWU=
+          acjayasukses.com,103.185.53.120 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHq2K0k0hH4f/GgEHGyGkGaxihQkuSxV+hl29tLH+bDn
+          KEYS
+
+      - name: Upload ke hosting via rsync
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          rsync -rltvz --delete \
+            --exclude='.well-known/' --exclude='cgi-bin/' --exclude='error_log' \
+            -e "ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            dist/ "$SSH_USER@$SSH_HOST:$REMOTE_DIR"
