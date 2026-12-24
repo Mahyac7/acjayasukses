@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { KATEGORI } from '../../content.config';
+import { slugKategori } from '../../lib/util';
+
+const produk = (await getCollection('produk', ({ data }) => data.tampil))
+  .sort((a, b) => a.data.urutan - b.data.urutan || a.data.nama.localeCompare(b.data.nama));
+const kategoriAda = KATEGORI.filter((k) => produk.some((p) => p.data.kategori === k));
+---
+<Base title="Katalog Produk" description="Katalog lengkap AC split, inverter, cassette, floor standing, ducting, VRV/VRF, chiller, dan ventilasi.">
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Beranda</a> / Produk</div>
+      <h1>Katalog Produk</h1>
+      <p>Temukan AC yang sesuai dengan kebutuhan ruangan dan anggaran Anda.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Filter kategori">
+          <button class="chip" data-filter="semua" aria-pressed="true">Semua</button>
+          {kategoriAda.map((k) => (
+            <button class="chip" data-filter={slugKategori(k)} aria-pressed="false">{k}</button>
+          ))}
+        </div>
+        <input type="search" class="search" placeholder="Cari produk, merek, PK…" aria-label="Cari produk" />
+      </div>
+
+      <div class="grid grid-4" id="daftar-produk">
+        {produk.map((p) => <ProductCard produk={p} />)}
+      </div>
+      <p class="empty muted" id="kosong" hidden>Produk tidak ditemukan. Coba kata kunci atau kategori lain.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
+  const input = document.querySelector<HTMLInputElement>('.search')!;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#daftar-produk .product-card'));
+  const kosong = document.getElementById('kosong')!;
+  let kategori = new URLSearchParams(location.search).get('kategori') ?? 'semua';
+  if (!chips.some((c) => c.dataset.filter === kategori)) kategori = 'semua';
+
+  function terapkan() {
+    const q = input.value.trim().toLowerCase();
+    let tampil = 0;
+    for (const card of cards) {
+      const cocok =
+        (kategori === 'semua' || card.dataset.kategori === kategori) &&
+        (!q || (card.dataset.cari ?? '').includes(q));
+      card.hidden = !cocok;
+      if (cocok) tampil++;
+    }
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === kategori)));
+    kosong.hidden = tampil > 0;
+  }
+
+  chips.forEach((c) =>
+    c.addEventListener('click', () => {
+      kategori = c.dataset.filter ?? 'semua';
+      const url = new URL(location.href);
+      if (kategori === 'semua') url.searchParams.delete('kategori');
+      else url.searchParams.set('kategori', kategori);
+      history.replaceState(null, '', url);
+      terapkan();
+    }),
+  );
+  input.addEventListener('input', terapkan);
+  terapkan();
+</script>

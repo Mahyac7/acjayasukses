@@ -1,0 +1,19 @@
+{
+  "nama": "AC Jaya Sukses",
+  "tagline": "Retail, Distributor & Kontraktor AC Terpercaya",
+  "deskripsi": "AC Jaya Sukses melayani penjualan, distribusi, dan instalasi AC untuk rumah, kantor, hingga proyek komersial dan industri. Kami membantu Anda memilih sistem tata udara yang tepat, hemat energi, dan sesuai anggaran.",
+  "tahunBerdiri": 2005,
+  "telepon": "(021) 1234-5678",
+  "whatsapp": "6281234567890",
+  "email": "info@acjayasukses.co.id",
+  "alamat": "Jl. Contoh Raya No. 123, Jakarta Barat, DKI Jakarta 11000",
+  "jamOperasional": "Senin–Sabtu, 08.00–17.00 WIB",
+  "mapsEmbed": "https://www.google.com/maps?q=Monas+Jakarta&output=embed",
+  "statistik": [
+    { "angka": "20+", "label": "Tahun pengalaman" },
+    { "angka": "1.500+", "label": "Proyek selesai" },
+    { "angka": "300+", "label": "Mitra dealer" },
+    { "angka": "15", "label": "Merek resmi" }
+  ],
+  "merek": ["Daikin", "Panasonic", "LG", "Sharp", "Gree", "Mitsubishi Electric", "Samsung", "Midea"]
+}

@@ -1,0 +1,132 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { KATEGORI } from '../content.config';
+import { situs, waLink, slugKategori } from '../lib/util';
+
+const unggulan = (await getCollection('produk', ({ data }) => data.tampil && data.unggulan))
+  .sort((a, b) => a.data.urutan - b.data.urutan)
+  .slice(0, 8);
+const pengalaman = new Date().getFullYear() - situs.tahunBerdiri;
+
+const layanan = [
+  { icon: '🏠', judul: 'Retail', teks: 'Penjualan AC untuk rumah dan usaha kecil, lengkap dengan instalasi rapi oleh teknisi berpengalaman.' },
+  { icon: '🚚', judul: 'Distributor & Supplier', teks: 'Harga kompetitif dan stok terjamin untuk dealer, toko elektronik, dan perusahaan.' },
+  { icon: '🏗️', judul: 'Proyek & Kontraktor', teks: 'Desain, pengadaan, dan instalasi sistem tata udara untuk proyek swasta maupun pemerintah.' },
+  { icon: '🔧', judul: 'Servis & Perawatan', teks: 'Cuci AC, isi freon, perbaikan, dan kontrak perawatan berkala untuk gedung.' },
+];
+---
+<Base>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">{situs.tagline}</p>
+      <h1>Solusi AC & Tata Udara untuk Rumah, Bisnis, dan Proyek Anda</h1>
+      <p>{situs.deskripsi}</p>
+      <div class="hero-actions">
+        <a href="/produk/" class="btn">Lihat Katalog Produk</a>
+        <a href={waLink()} class="btn btn-outline" target="_blank" rel="noopener">Konsultasi Gratis</a>
+      </div>
+    </div>
+    <div class="hero-snow" aria-hidden="true">❄</div>
+  </section>
+
+  <section class="stats">
+    <div class="container stats-grid">
+      {situs.statistik.map((s) => (
+        <div class="stat"><strong>{s.angka}</strong><span class="muted">{s.label}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <section id="tentang" class="section">
+    <div class="container grid grid-2">
+      <div class="about-visual">Foto kantor / gudang / tim</div>
+      <div>
+        <p class="eyebrow">Tentang Kami</p>
+        <h2>Partner tata udara Anda sejak {situs.tahunBerdiri}</h2>
+        <p class="muted">
+          Dengan pengalaman lebih dari {pengalaman} tahun, {situs.nama} memahami kebutuhan pendinginan di berbagai skala,
+          dari kamar tidur sampai gedung bertingkat. Kami bekerja sama dengan merek-merek AC terkemuka dan didukung teknisi bersertifikat.
+        </p>
+        <ul class="checklist">
+          <li>Produk resmi bergaransi</li>
+          <li>Survei lokasi dan konsultasi gratis</li>
+          <li>Teknisi berpengalaman dan bersertifikat</li>
+          <li>Layanan purna jual yang responsif</li>
+        </ul>
+        <a href="/kontak/" class="btn">Hubungi Kami</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan" class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Layanan</p>
+        <h2>Satu mitra untuk semua kebutuhan AC</h2>
+        <p class="muted">Kami melayani kebutuhan perorangan, dealer, hingga kontraktor proyek.</p>
+      </div>
+      <div class="grid grid-4">
+        {layanan.map((l) => (
+          <div class="card service">
+            <div class="service-icon" aria-hidden="true">{l.icon}</div>
+            <h3>{l.judul}</h3>
+            <p class="muted">{l.teks}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Kategori Produk</p>
+        <h2>Pilihan AC untuk setiap kebutuhan</h2>
+      </div>
+      <div class="grid grid-4">
+        {KATEGORI.map((k) => (
+          <a href={`/produk/?kategori=${slugKategori(k)}`} class="card cat-tile"><span>{k}</span><span>→</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {unggulan.length > 0 && (
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Produk Unggulan</p>
+          <h2>Produk pilihan kami</h2>
+        </div>
+        <div class="grid grid-4">
+          {unggulan.map((p) => <ProductCard produk={p} />)}
+        </div>
+        <p style="text-align:center;margin-top:2.5rem"><a href="/produk/" class="btn">Lihat Semua Produk</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Merek</p>
+        <h2>Merek yang kami tangani</h2>
+      </div>
+      <div class="brands">
+        {situs.merek.map((m) => <div class="brand">{m}</div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container cta">
+      <div>
+        <h2>Butuh penawaran untuk proyek Anda?</h2>
+        <p>Kirim detail kebutuhan Anda, tim kami akan membalas di hari kerja yang sama.</p>
+      </div>
+      <a href={waLink(`Halo ${situs.nama}, saya ingin meminta penawaran untuk proyek AC.`)} class="btn btn-wa" target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+  </section>
+</Base>

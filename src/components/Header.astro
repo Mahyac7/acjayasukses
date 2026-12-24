@@ -1,0 +1,41 @@
+---
+import { situs, waLink } from '../lib/util';
+const path = Astro.url.pathname;
+const menu = [
+  { href: '/', label: 'Beranda' },
+  { href: '/#tentang', label: 'Tentang' },
+  { href: '/#layanan', label: 'Layanan' },
+  { href: '/produk/', label: 'Produk' },
+  { href: '/kontak/', label: 'Kontak' },
+];
+---
+<header class="site-header">
+  <div class="container nav">
+    <a href="/" class="logo" aria-label={`${situs.nama} - Beranda`}>
+      <span class="logo-mark" aria-hidden="true">❄</span>
+      <span>{situs.nama}</span>
+    </a>
+    <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav id="menu" class="menu">
+      {menu.map((m) => (
+        <a href={m.href} aria-current={path === m.href ? 'page' : undefined}>{m.label}</a>
+      ))}
+      <a href={waLink()} class="btn btn-sm" target="_blank" rel="noopener">Hubungi Kami</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const menu = document.getElementById('menu');
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('open') ?? false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  menu?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    }),
+  );
+</script>

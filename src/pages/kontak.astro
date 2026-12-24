@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { situs, waLink } from '../lib/util';
+---
+<Base title="Kontak" description={`Hubungi ${situs.nama} untuk konsultasi dan penawaran AC.`}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Beranda</a> / Kontak</div>
+      <h1>Hubungi Kami</h1>
+      <p>Konsultasi gratis untuk kebutuhan AC rumah, kantor, maupun proyek.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid grid-2" style="align-items:start">
+      <div>
+        <ul class="contact-list">
+          <li><strong>Alamat</strong>{situs.alamat}</li>
+          <li><strong>Telepon</strong><a href={`tel:${situs.telepon.replace(/[^\d+]/g, '')}`}>{situs.telepon}</a></li>
+          <li><strong>Email</strong><a href={`mailto:${situs.email}`}>{situs.email}</a></li>
+          <li><strong>Jam operasional</strong>{situs.jamOperasional}</li>
+        </ul>
+        <a href={waLink()} class="btn btn-wa" target="_blank" rel="noopener">Chat WhatsApp</a>
+      </div>
+      <iframe class="map" src={situs.mapsEmbed} title={`Lokasi ${situs.nama}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</Base>
