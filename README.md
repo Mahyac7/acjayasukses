@@ -42,7 +42,7 @@ Setiap ada perubahan di branch `main` (termasuk dari panel admin), GitHub Action
 
 Upload lewat FTP tidak dipakai karena firewall hosting menutup port data FTP dari luar (upload timeout). Deploy memakai rsync lewat SSH (port 22).
 
-cPanel → **SSH Access → Manage SSH Keys → Generate a New Key**. Beri nama `github_deploy`, kosongkan passphrase, lalu **Generate Key**. Di daftar Public Keys klik **Manage → Authorize**. Di daftar Private Keys klik **View/Download** dan salin seluruh isinya.
+cPanel → **SSH Access → Manage SSH Keys → Generate a New Key**. Beri nama `github_deploy`, isi passphrase memakai **Password Generator** (cPanel mewajibkannya) dan simpan, lalu **Generate Key**. Di daftar Public Keys klik **Manage → Authorize**. Di daftar Private Keys klik **View/Download** dan salin seluruh isinya.
 
 ### 2. Simpan kredensial di GitHub
 
@@ -51,6 +51,7 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
 | Secret | Isi |
 | --- | --- |
 | `SSH_PRIVATE_KEY` | Seluruh isi private key dari langkah 1 (termasuk baris `-----BEGIN` dan `-----END`) |
+| `SSH_KEY_PASSPHRASE` | Passphrase yang diisi saat membuat key |
 | `SSH_USER` | `rajaacco` (username cPanel) |
 
 Host dan folder tujuan ada di `.github/workflows/deploy.yml` (`SSH_HOST`, `REMOTE_DIR`). Host key server dipasang tetap di workflow. Jika Dewaweb memindahkan server, deploy akan gagal dengan peringatan host key dan nilainya perlu diperbarui.
