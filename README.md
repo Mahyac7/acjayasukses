@@ -36,25 +36,26 @@ npm run dev          # terminal 2, lalu buka http://localhost:4321/admin/
 
 ## Publish ke hosting Dewaweb (cPanel)
 
-Setiap ada perubahan di branch `main` (termasuk dari panel admin), GitHub Actions otomatis build website dan meng-upload isi folder `dist/` ke hosting lewat FTP. Workflow-nya ada di `.github/workflows/deploy.yml`.
+Setiap ada perubahan di branch `main` (termasuk dari panel admin), GitHub Actions otomatis build website dan meng-upload isi folder `dist/` ke hosting lewat rsync dan SSH. Workflow-nya ada di `.github/workflows/deploy.yml`.
 
-### 1. Buat akun FTP di cPanel
+### 1. Buat SSH key di cPanel
 
-cPanel → **Files → FTP Accounts** → buat akun baru, isi **Directory** dengan `public_html` (hapus teks lain yang terisi otomatis). Catat username lengkap (mis. `deploy@domainanda.com`), password, dan server FTP (biasanya `ftp.domainanda.com`).
+Upload lewat FTP tidak dipakai karena firewall hosting menutup port data FTP dari luar (upload timeout). Deploy memakai rsync lewat SSH (port 22).
+
+cPanel → **SSH Access → Manage SSH Keys → Generate a New Key**. Beri nama `github_deploy`, kosongkan passphrase, lalu **Generate Key**. Di daftar Public Keys klik **Manage → Authorize**. Di daftar Private Keys klik **View/Download** dan salin seluruh isinya.
 
 ### 2. Simpan kredensial di GitHub
 
-Repo → **Settings → Secrets and variables → Actions**:
+Repo → **Settings → Secrets and variables → Actions → New repository secret**:
 
-| Tab | Nama | Isi |
-| --- | --- | --- |
-| Secrets | `FTP_SERVER` | `ftp.domainanda.com` |
-| Secrets | `FTP_USERNAME` | username FTP lengkap |
-| Secrets | `FTP_PASSWORD` | password FTP |
-| Variables (opsional) | `FTP_PROTOCOL` | `ftps` (default). Ganti `ftp` jika upload gagal karena TLS |
-| Variables (opsional) | `FTP_SERVER_DIR` | `./` (default). Isi `public_html/` jika akun FTP tidak diarahkan ke `public_html` |
+| Secret | Isi |
+| --- | --- |
+| `SSH_PRIVATE_KEY` | Seluruh isi private key dari langkah 1 (termasuk baris `-----BEGIN` dan `-----END`) |
+| `SSH_USER` | `rajaacco` (username cPanel) |
 
-Lalu buka tab **Actions → Deploy ke Dewaweb → Run workflow** untuk deploy pertama. Deploy berikutnya berjalan otomatis.
+Host dan folder tujuan ada di `.github/workflows/deploy.yml` (`SSH_HOST`, `REMOTE_DIR`). Host key server dipasang tetap di workflow. Jika Dewaweb memindahkan server, deploy akan gagal dengan peringatan host key dan nilainya perlu diperbarui.
+
+Lalu buka **Actions → Deploy ke Dewaweb → Run workflow**. Deploy berikutnya berjalan otomatis setiap ada perubahan di `main`. File `.well-known/` dan `cgi-bin/` di server tidak dihapus oleh deploy.
 
 Pastikan SSL aktif di cPanel (**Security → SSL/TLS Status → Run AutoSSL**), karena `.htaccess` memaksa HTTPS.
 
