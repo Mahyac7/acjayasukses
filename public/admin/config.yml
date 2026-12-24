@@ -1,7 +1,7 @@
 # Konfigurasi panel admin (Decap CMS). Buka di https://<domain-anda>/admin/
 backend:
   name: github
-  repo: Mahyac7/ac-jaya-sukses-web
+  repo: Mahyac7/acjayasukses
   branch: main
   commit_messages:
     create: 'Tambah {{collection}} "{{slug}}"'

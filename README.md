@@ -46,7 +46,7 @@ Netlify dipakai karena menyediakan login GitHub untuk panel admin tanpa server t
 3. Di Netlify: **Site configuration → Access & security → OAuth → Install provider** → pilih GitHub, isi Client ID dan Client Secret dari langkah 2.
 4. Buka `https://<situs-anda>/admin/` dan login dengan akun GitHub yang punya akses tulis ke repo ini.
 
-Jika nama repo berbeda dari `Mahyac7/ac-jaya-sukses-web`, ubah `backend.repo` di `public/admin/config.yml`.
+Jika nama repo berbeda dari `Mahyac7/acjayasukses`, ubah `backend.repo` di `public/admin/config.yml`.
 
 ## Cara update katalog
 
