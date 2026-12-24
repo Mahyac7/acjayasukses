@@ -34,25 +34,59 @@ npx decap-server     # terminal 1
 npm run dev          # terminal 2, lalu buka http://localhost:4321/admin/
 ```
 
-## Deploy ke Netlify (disarankan)
+## Publish ke hosting Dewaweb (cPanel)
 
-Netlify dipakai karena menyediakan login GitHub untuk panel admin tanpa server tambahan.
+Setiap ada perubahan di branch `main` (termasuk dari panel admin), GitHub Actions otomatis build website dan meng-upload isi folder `dist/` ke hosting lewat FTP. Workflow-nya ada di `.github/workflows/deploy.yml`.
 
-1. Login ke [Netlify](https://app.netlify.com) → **Add new site → Import an existing project** → pilih repo ini.
-   Build command: `npm run build`, publish directory: `dist`.
-2. Buat OAuth App di GitHub: **Settings → Developer settings → OAuth Apps → New OAuth App**.
-   - Homepage URL: URL situs Netlify Anda
-   - Authorization callback URL: `https://api.netlify.com/auth/done`
-3. Di Netlify: **Site configuration → Access & security → OAuth → Install provider** → pilih GitHub, isi Client ID dan Client Secret dari langkah 2.
-4. Buka `https://<situs-anda>/admin/` dan login dengan akun GitHub yang punya akses tulis ke repo ini.
+### 1. Buat akun FTP di cPanel
 
-Jika nama repo berbeda dari `Mahyac7/acjayasukses`, ubah `backend.repo` di `public/admin/config.yml`.
+cPanel → **Files → FTP Accounts** → buat akun baru, isi **Directory** dengan `public_html` (hapus teks lain yang terisi otomatis). Catat username lengkap (mis. `deploy@domainanda.com`), password, dan server FTP (biasanya `ftp.domainanda.com`).
+
+### 2. Simpan kredensial di GitHub
+
+Repo → **Settings → Secrets and variables → Actions**:
+
+| Tab | Nama | Isi |
+| --- | --- | --- |
+| Secrets | `FTP_SERVER` | `ftp.domainanda.com` |
+| Secrets | `FTP_USERNAME` | username FTP lengkap |
+| Secrets | `FTP_PASSWORD` | password FTP |
+| Variables (opsional) | `FTP_PROTOCOL` | `ftps` (default). Ganti `ftp` jika upload gagal karena TLS |
+| Variables (opsional) | `FTP_SERVER_DIR` | `./` (default). Isi `public_html/` jika akun FTP tidak diarahkan ke `public_html` |
+
+Lalu buka tab **Actions → Deploy ke Dewaweb → Run workflow** untuk deploy pertama. Deploy berikutnya berjalan otomatis.
+
+Pastikan SSL aktif di cPanel (**Security → SSL/TLS Status → Run AutoSSL**), karena `.htaccess` memaksa HTTPS.
+
+### 3. Login admin
+
+Panel admin login pakai akun GitHub lewat skrip PHP kecil di `/oauth/` (sudah ikut ter-upload).
+
+1. Buat OAuth App di GitHub: **Settings → Developer settings → OAuth Apps → New OAuth App**.
+   - Homepage URL: `https://domainanda.com`
+   - Authorization callback URL: `https://domainanda.com/oauth/callback.php`
+2. Salin **Client ID**, lalu klik **Generate a new client secret** dan salin secret-nya.
+3. Di cPanel **File Manager**, buka folder home (satu tingkat **di atas** `public_html`), buat file `decap-oauth.php`:
+
+   ```php
+   <?php
+   return [
+     'client_id'     => 'ISI_CLIENT_ID',
+     'client_secret' => 'ISI_CLIENT_SECRET',
+     'site_url'      => 'https://domainanda.com',
+   ];
+   ```
+
+   File ini sengaja di luar `public_html` supaya tidak bisa diakses dari internet dan tidak tertimpa saat deploy. Jangan commit file ini ke repo.
+4. Buka `https://domainanda.com/admin/` → **Login with GitHub**. Akun yang login harus punya akses tulis ke repo ini.
+
+Jika repo diubah jadi private, tambahkan `'scope' => 'repo,read:user',` di `decap-oauth.php`.
 
 ## Cara update katalog
 
 1. Buka `/admin/` → login.
 2. **Produk → New Produk**, isi nama, merek, kategori, harga, foto, dan spesifikasi → **Publish**.
-3. Netlify otomatis build ulang. Perubahan tampil di website dalam 1–2 menit.
+3. GitHub Actions otomatis build dan upload ulang ke hosting. Perubahan tampil di website dalam 1–2 menit.
 
 Tips:
 - Kosongkan **Harga** untuk menampilkan "Hubungi kami" (cocok untuk produk proyek seperti VRV dan chiller).
