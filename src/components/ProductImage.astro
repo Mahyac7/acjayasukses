@@ -1,0 +1,21 @@
+---
+interface Props {
+  src?: string;
+  alt: string;
+  label?: string;
+}
+const { src, alt, label } = Astro.props;
+---
+{src ? (
+  <img src={src} alt={alt} loading="lazy" class="product-img" />
+) : (
+  <div class="product-img placeholder" role="img" aria-label={alt}>
+    <svg viewBox="0 0 120 60" aria-hidden="true">
+      <rect x="4" y="8" width="112" height="34" rx="6" fill="#fff" stroke="currentColor" stroke-width="2.5" />
+      <line x1="16" y1="34" x2="104" y2="34" stroke="currentColor" stroke-width="2.5" />
+      <circle cx="100" cy="18" r="2.5" fill="currentColor" />
+      <path d="M30 46 q4 6 0 12 M60 46 q4 6 0 12 M90 46 q4 6 0 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+    </svg>
+    {label && <span>{label}</span>}
+  </div>
+)}

@@ -1,0 +1,35 @@
+---
+import { situs, waLink } from '../lib/util';
+import { KATEGORI } from '../content.config';
+import { slugKategori } from '../lib/util';
+const tahun = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="/" class="logo logo-light"><span class="logo-mark" aria-hidden="true">❄</span><span>{situs.nama}</span></a>
+      <p>{situs.tagline}</p>
+    </div>
+    <div>
+      <h4>Produk</h4>
+      <ul>
+        {KATEGORI.slice(0, 6).map((k) => <li><a href={`/produk/?kategori=${slugKategori(k)}`}>{k}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h4>Kontak</h4>
+      <ul>
+        <li>{situs.alamat}</li>
+        <li><a href={`tel:${situs.telepon.replace(/[^\d+]/g, '')}`}>{situs.telepon}</a></li>
+        <li><a href={waLink()} target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href={`mailto:${situs.email}`}>{situs.email}</a></li>
+        <li>{situs.jamOperasional}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container copyright">© {tahun} {situs.nama}. Hak cipta dilindungi.</div>
+</footer>
+
+<a href={waLink()} class="wa-float" target="_blank" rel="noopener" aria-label="Chat via WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c0-.2-.3-.3-.6-.4Z"/></svg>
+</a>

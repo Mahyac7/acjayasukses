@@ -1,0 +1,94 @@
+# Konfigurasi panel admin (Decap CMS). Buka di https://<domain-anda>/admin/
+backend:
+  name: github
+  repo: Mahyac7/acjayasukses
+  branch: main
+  commit_messages:
+    create: 'Tambah {{collection}} "{{slug}}"'
+    update: 'Ubah {{collection}} "{{slug}}"'
+    delete: 'Hapus {{collection}} "{{slug}}"'
+    uploadMedia: 'Unggah "{{path}}"'
+    deleteMedia: 'Hapus "{{path}}"'
+
+# Untuk mencoba admin di komputer sendiri: jalankan `npx decap-server` lalu `npm run dev`
+local_backend: true
+
+locale: en
+site_url: /
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: produk
+    label: Produk
+    label_singular: Produk
+    folder: src/content/produk
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: '{{fields.nama}}'
+    identifier_field: nama
+    summary: '{{nama}} · {{kategori}}'
+    sortable_fields: ['nama', 'kategori', 'urutan']
+    view_filters:
+      - { label: Unggulan, field: unggulan, pattern: true }
+      - { label: Disembunyikan, field: tampil, pattern: false }
+    fields:
+      - { name: nama, label: Nama produk, widget: string }
+      - { name: merek, label: Merek, widget: string }
+      - name: kategori
+        label: Kategori
+        widget: select
+        options:
+          - AC Split
+          - AC Inverter
+          - AC Cassette
+          - AC Floor Standing
+          - AC Split Duct
+          - AC VRV / VRF
+          - Chiller
+          - Sistem Ventilasi
+      - { name: kapasitas, label: 'Kapasitas (mis. 1 PK / 9.000 BTU)', widget: string, required: false }
+      - { name: harga, label: 'Harga (Rp, angka saja). Kosongkan untuk "Hubungi kami"', widget: number, value_type: int, min: 0, required: false }
+      - { name: gambar, label: Foto produk, widget: image, required: false, choose_url: false }
+      - { name: ringkasan, label: Ringkasan singkat, widget: text }
+      - name: spesifikasi
+        label: Spesifikasi
+        label_singular: baris spesifikasi
+        widget: list
+        required: false
+        summary: '{{label}}: {{nilai}}'
+        fields:
+          - { name: label, label: Nama, widget: string }
+          - { name: nilai, label: Nilai, widget: string }
+      - { name: unggulan, label: Tampilkan di beranda (unggulan), widget: boolean, default: false }
+      - { name: tampil, label: Tampilkan di website, widget: boolean, default: true }
+      - { name: urutan, label: 'Urutan (angka kecil tampil lebih dulu)', widget: number, value_type: int, default: 100 }
+      - { name: body, label: Deskripsi lengkap, widget: markdown, required: false }
+
+  - name: pengaturan
+    label: Pengaturan Situs
+    files:
+      - name: situs
+        label: Info Perusahaan & Kontak
+        file: src/data/situs.json
+        fields:
+          - { name: nama, label: Nama perusahaan, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: deskripsi, label: Deskripsi singkat, widget: text }
+          - { name: tahunBerdiri, label: Tahun berdiri, widget: number, value_type: int }
+          - { name: telepon, label: Telepon, widget: string }
+          - { name: whatsapp, label: 'Nomor WhatsApp (format 628xxx, tanpa + atau spasi)', widget: string, pattern: ['^62\d{8,13}$', 'Gunakan format 628xxxxxxxxx'] }
+          - { name: email, label: Email, widget: string }
+          - { name: alamat, label: Alamat, widget: text }
+          - { name: jamOperasional, label: Jam operasional, widget: string }
+          - { name: mapsEmbed, label: 'Link embed Google Maps', widget: string }
+          - name: statistik
+            label: Angka statistik (beranda)
+            widget: list
+            summary: '{{angka}} {{label}}'
+            fields:
+              - { name: angka, label: Angka, widget: string }
+              - { name: label, label: Keterangan, widget: string }
+          - { name: merek, label: Merek yang ditangani, widget: list }

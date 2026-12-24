@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProductImage from '../../components/ProductImage.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { formatRupiah, waLink, situs, slugKategori } from '../../lib/util';
+
+export async function getStaticPaths() {
+  const semua = await getCollection('produk', ({ data }) => data.tampil);
+  return semua.map((produk) => ({
+    params: { id: produk.id },
+    props: { produk, terkait: semua.filter((p) => p.id !== produk.id && p.data.kategori === produk.data.kategori).slice(0, 4) },
+  }));
+}
+
+const { produk, terkait } = Astro.props;
+const d = produk.data;
+const { Content } = await render(produk);
+const pesan = `Halo ${situs.nama}, saya tertarik dengan produk "${d.nama}" (${d.merek}). Mohon info harga dan ketersediaannya.`;
+---
+<Base title={d.nama} description={d.ringkasan}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Beranda</a> / <a href="/produk/">Produk</a> /
+        <a href={`/produk/?kategori=${slugKategori(d.kategori)}`}>{d.kategori}</a>
+      </div>
+      <h1>{d.nama}</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail">
+      <ProductImage src={d.gambar} alt={d.nama} label={d.kategori} />
+      <div>
+        <span class="badge">{d.kategori}</span>
+        <p class="muted" style="margin:.5rem 0 0">{d.merek}{d.kapasitas && ` · ${d.kapasitas}`}</p>
+        <p class="detail-price">{formatRupiah(d.harga)}</p>
+        <p>{d.ringkasan}</p>
+        {d.spesifikasi.length > 0 && (
+          <table class="spec">
+            <tbody>
+              <tr><th>Merek</th><td>{d.merek}</td></tr>
+              {d.kapasitas && <tr><th>Kapasitas</th><td>{d.kapasitas}</td></tr>}
+              {d.spesifikasi.map((s) => <tr><th>{s.label}</th><td>{s.nilai}</td></tr>)}
+            </tbody>
+          </table>
+        )}
+        <div class="prose muted"><Content /></div>
+        <a href={waLink(pesan)} class="btn btn-wa" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  {terkait.length > 0 && (
+    <section class="section section-soft">
+      <div class="container">
+        <h2>Produk terkait</h2>
+        <div class="grid grid-4">{terkait.map((p) => <ProductCard produk={p} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
