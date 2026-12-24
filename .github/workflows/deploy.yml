@@ -74,11 +74,12 @@ jobs:
           acjayasukses.com,103.185.53.120 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHq2K0k0hH4f/GgEHGyGkGaxihQkuSxV+hl29tLH+bDn
           KEYS
 
-      - name: Upload ke hosting via rsync
+      - name: Upload ke hosting (tar lewat SSH)
         env:
           SSH_USER: ${{ secrets.SSH_USER }}
         run: |
-          rsync -rltvz --delete \
-            --exclude='.well-known/' --exclude='cgi-bin/' --exclude='error_log' \
-            -e "ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
-            dist/ "$SSH_USER@$SSH_HOST:$REMOTE_DIR"
+          # Server tidak punya rsync, jadi kirim arsip lewat SSH lalu ekstrak di sana
+          SSH="ssh -i $HOME/.ssh/id_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes"
+          tar -czf deploy.tgz -C dist .
+          $SSH "$SSH_USER@$SSH_HOST" 'cat > "$HOME/deploy.tgz"' < deploy.tgz
+          $SSH "$SSH_USER@$SSH_HOST" bash -s -- "$REMOTE_DIR" < scripts/deploy-remote.sh
