@@ -40,13 +40,17 @@ const layanan = [
 
   <section id="tentang" class="section">
     <div class="container grid grid-2">
-      <div class="about-visual">
-        <div>
-          <strong>{situs.nama}</strong>
-          <span>{situs.alamat}</span>
-          <span>{situs.jamOperasional}</span>
+      {situs.fotoKantor ? (
+        <img src={situs.fotoKantor} alt={`Kantor ${situs.nama}`} class="about-photo" loading="lazy" width="680" height="840" />
+      ) : (
+        <div class="about-visual">
+          <div>
+            <strong>{situs.nama}</strong>
+            <span>{situs.alamat}</span>
+            <span>{situs.jamOperasional}</span>
+          </div>
         </div>
-      </div>
+      )}
       <div>
         <p class="eyebrow">Tentang Kami</p>
         <h2>Berdiri sejak {situs.tahunBerdiri}</h2>

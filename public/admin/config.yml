@@ -72,6 +72,7 @@ collections:
           - { name: tagline, label: Tagline, widget: string }
           - { name: deskripsi, label: Deskripsi singkat, widget: text }
           - { name: tahunBerdiri, label: Tahun berdiri, widget: number, value_type: int }
+          - { name: fotoKantor, label: Foto kantor (bagian Tentang Kami), widget: image, required: false, choose_url: false }
           - { name: telepon, label: Telepon, widget: string }
           - { name: whatsapp, label: 'Nomor WhatsApp (format 628xxx, tanpa + atau spasi)', widget: string, pattern: ['^62\d{8,13}$', 'Gunakan format 628xxxxxxxxx'] }
           - { name: email, label: Email, widget: string }

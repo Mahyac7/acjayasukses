@@ -168,3 +168,6 @@ a.card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
 .price-table a { font-weight: 600; }
 .price-cell { font-weight: 700; color: var(--primary-dark); white-space: nowrap; }
 @media (max-width: 860px) { .menu { max-height: calc(100vh - 72px); overflow-y: auto; } }
+
+/* Foto kantor di Tentang Kami */
+.about-photo { width: 100%; aspect-ratio: 4/5; max-height: 460px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
