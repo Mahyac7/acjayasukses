@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import ProductImage from '../../components/ProductImage.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { formatRupiah, waLink, situs, slugKategori } from '../../lib/util';
+import { fotoProduk } from '../../lib/foto';
 
 export async function getStaticPaths() {
   const semua = await getCollection('produk', ({ data }) => data.tampil);
@@ -31,7 +32,7 @@ const pesan = `Halo ${situs.nama}, saya tertarik dengan produk "${d.nama}" (${d.
 
   <section class="section">
     <div class="container detail">
-      <ProductImage src={d.gambar} alt={d.nama} label={d.kategori} />
+      <ProductImage src={fotoProduk(produk)} alt={d.nama} label={d.merek} />
       <div>
         <span class="badge">{d.kategori}</span>
         <p class="muted" style="margin:.5rem 0 0">{d.merek}{d.kapasitas && ` · ${d.kapasitas}`}</p>

@@ -100,7 +100,8 @@ a.card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
 .cat-tile span:last-child { color: var(--accent); }
 
 /* Products */
-.product-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: var(--bg-soft); }
+.product-img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; padding: .75rem; }
+.product-img.placeholder { padding: 0; background: var(--bg-soft); }
 .product-img.placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; color: #8fb3d6; }
 .product-img.placeholder svg { width: 45%; }
 .product-img.placeholder span { font-size: .8rem; font-weight: 600; color: var(--muted); }
