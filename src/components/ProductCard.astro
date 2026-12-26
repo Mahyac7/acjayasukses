@@ -13,6 +13,8 @@ const d = produk.data;
   href={`/produk/${produk.id}/`}
   class="card product-card"
   data-kategori={slugKategori(d.kategori)}
+  data-merek={slugKategori(d.merek)}
+  data-pk={d.kapasitas?.split(' PK')[0]}
   data-cari={`${d.nama} ${d.merek} ${d.kategori} ${d.kapasitas ?? ''}`.toLowerCase()}
 >
   <ProductImage src={d.gambar} alt={d.nama} label={d.kategori} />

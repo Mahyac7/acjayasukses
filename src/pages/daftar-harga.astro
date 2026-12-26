@@ -1,0 +1,57 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { formatRupiah, slugKategori, waLink, situs } from '../lib/util';
+
+type Produk = CollectionEntry<'produk'>;
+const spek = (p: Produk, label: string) => p.data.spesifikasi.find((s) => s.label === label)?.nilai;
+
+const produk = (await getCollection('produk', ({ data }) => data.tampil)).sort((a, b) => a.data.urutan - b.data.urutan);
+const perMerek = new Map<string, Produk[]>();
+for (const p of produk) perMerek.set(p.data.merek, [...(perMerek.get(p.data.merek) ?? []), p]);
+---
+<Base title="Daftar Harga AC" description={`Daftar harga AC ${[...perMerek.keys()].join(', ')} di ${situs.nama}.`}>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Beranda</a> / Daftar Harga</div>
+      <h1>Daftar Harga AC</h1>
+      <p>Bandingkan harga per merek dan kapasitas. Klik model untuk melihat spesifikasi lengkap.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <nav class="chips price-nav" aria-label="Lompat ke merek">
+        {[...perMerek.keys()].map((m) => <a class="chip" href={`#${slugKategori(m)}`}>{m}</a>)}
+      </nav>
+
+      {[...perMerek].map(([merek, daftar]) => (
+        <div class="price-group" id={slugKategori(merek)}>
+          <h2>{merek}</h2>
+          <div class="table-wrap">
+            <table class="price-table">
+              <thead>
+                <tr><th>PK</th><th>Model</th><th>Seri</th><th>Daya</th><th>Harga</th></tr>
+              </thead>
+              <tbody>
+                {daftar.map((p) => (
+                  <tr>
+                    <td>{p.data.kapasitas?.split(' PK')[0] ?? '-'}</td>
+                    <td><a href={`/produk/${p.id}/`}>{spek(p, 'Model') ?? p.data.nama}</a></td>
+                    <td>{spek(p, 'Seri') ?? p.data.kategori}</td>
+                    <td>{spek(p, 'Daya listrik') ?? '-'}</td>
+                    <td class="price-cell">{formatRupiah(p.data.harga)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+
+      <p style="text-align:center">
+        <a href={waLink(`Halo ${situs.nama}, saya ingin bertanya tentang harga AC.`)} class="btn btn-wa" target="_blank" rel="noopener">Tanya Harga via WhatsApp</a>
+      </p>
+    </div>
+  </section>
+</Base>

@@ -8,6 +8,9 @@ import { slugKategori } from '../../lib/util';
 const produk = (await getCollection('produk', ({ data }) => data.tampil))
   .sort((a, b) => a.data.urutan - b.data.urutan || a.data.nama.localeCompare(b.data.nama));
 const kategoriAda = KATEGORI.filter((k) => produk.some((p) => p.data.kategori === k));
+const merekAda = [...new Set(produk.map((p) => p.data.merek))];
+const pkAda = [...new Set(produk.map((p) => p.data.kapasitas?.match(/^([\d,]+) PK/)?.[1]).filter((v): v is string => !!v))]
+  .sort((a, b) => Number(a.replace(',', '.')) - Number(b.replace(',', '.')));
 ---
 <Base title="Katalog Produk" description="Katalog lengkap AC split, inverter, cassette, floor standing, ducting, VRV/VRF, chiller, dan ventilasi.">
   <section class="page-hero">
@@ -27,6 +30,16 @@ const kategoriAda = KATEGORI.filter((k) => produk.some((p) => p.data.kategori ==
             <button class="chip" data-filter={slugKategori(k)} aria-pressed="false">{k}</button>
           ))}
         </div>
+        <div class="filters">
+          <select id="filter-merek" class="search select" aria-label="Filter merek">
+            <option value="">Semua merek</option>
+            {merekAda.map((m) => <option value={slugKategori(m)}>{m}</option>)}
+          </select>
+          <select id="filter-pk" class="search select" aria-label="Filter kapasitas PK">
+            <option value="">Semua PK</option>
+            {pkAda.map((pk) => <option value={pk}>{pk} PK</option>)}
+          </select>
+        </div>
         <input type="search" class="search" placeholder="Cari produk, merek, PK…" aria-label="Cari produk" />
       </div>
 
@@ -43,6 +56,8 @@ const kategoriAda = KATEGORI.filter((k) => produk.some((p) => p.data.kategori ==
   const input = document.querySelector<HTMLInputElement>('.search')!;
   const cards = Array.from(document.querySelectorAll<HTMLElement>('#daftar-produk .product-card'));
   const kosong = document.getElementById('kosong')!;
+  const merek = document.querySelector<HTMLSelectElement>('#filter-merek')!;
+  const pk = document.querySelector<HTMLSelectElement>('#filter-pk')!;
   let kategori = new URLSearchParams(location.search).get('kategori') ?? 'semua';
   if (!chips.some((c) => c.dataset.filter === kategori)) kategori = 'semua';
 
@@ -52,6 +67,8 @@ const kategoriAda = KATEGORI.filter((k) => produk.some((p) => p.data.kategori ==
     for (const card of cards) {
       const cocok =
         (kategori === 'semua' || card.dataset.kategori === kategori) &&
+        (!merek.value || card.dataset.merek === merek.value) &&
+        (!pk.value || card.dataset.pk === pk.value) &&
         (!q || (card.dataset.cari ?? '').includes(q));
       card.hidden = !cocok;
       if (cocok) tampil++;
@@ -71,5 +88,7 @@ const kategoriAda = KATEGORI.filter((k) => produk.some((p) => p.data.kategori ==
     }),
   );
   input.addEventListener('input', terapkan);
+  merek.addEventListener('change', terapkan);
+  pk.addEventListener('change', terapkan);
   terapkan();
 </script>
