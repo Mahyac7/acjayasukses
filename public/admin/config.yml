@@ -43,12 +43,6 @@ collections:
         options:
           - AC Split
           - AC Inverter
-          - AC Cassette
-          - AC Floor Standing
-          - AC Split Duct
-          - AC VRV / VRF
-          - Chiller
-          - Sistem Ventilasi
       - { name: kapasitas, label: 'Kapasitas (mis. 1 PK / 9.000 BTU)', widget: string, required: false }
       - { name: harga, label: 'Harga (Rp, angka saja). Kosongkan untuk "Hubungi kami"', widget: number, value_type: int, min: 0, required: false }
       - { name: gambar, label: Foto produk, widget: image, required: false, choose_url: false }

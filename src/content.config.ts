@@ -5,12 +5,6 @@ import { z } from 'astro/zod';
 export const KATEGORI = [
   'AC Split',
   'AC Inverter',
-  'AC Cassette',
-  'AC Floor Standing',
-  'AC Split Duct',
-  'AC VRV / VRF',
-  'Chiller',
-  'Sistem Ventilasi',
 ] as const;
 
 const produk = defineCollection({
