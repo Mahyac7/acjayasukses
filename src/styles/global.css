@@ -90,6 +90,9 @@ a.card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
 .service { padding: 2rem; }
 .service-icon { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; font-size: 1.6rem; background: var(--bg-soft); margin-bottom: 1.25rem; }
 .about-visual { aspect-ratio: 4/3; border-radius: var(--radius); background: linear-gradient(135deg, var(--bg-soft), #d7e9f8); display: grid; place-items: center; color: var(--primary); font-weight: 600; border: 1px dashed #a9c6e2; }
+.about-visual div { display: grid; gap: .5rem; text-align: center; padding: 2rem; }
+.about-visual strong { font-size: 1.4rem; }
+.about-visual span { color: var(--muted); font-weight: 500; }
 .checklist { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: .6rem; }
 .checklist li::before { content: '✓'; color: #fff; background: var(--accent); border-radius: 50%; display: inline-grid; place-items: center; width: 22px; height: 22px; font-size: .75rem; margin-right: .6rem; }
 
@@ -165,3 +168,6 @@ a.card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
 .price-table a { font-weight: 600; }
 .price-cell { font-weight: 700; color: var(--primary-dark); white-space: nowrap; }
 @media (max-width: 860px) { .menu { max-height: calc(100vh - 72px); overflow-y: auto; } }
+
+/* Foto kantor di Tentang Kami */
+.about-photo { width: 100%; aspect-ratio: 4/5; max-height: 460px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
