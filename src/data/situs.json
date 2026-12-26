@@ -2,7 +2,6 @@
   "nama": "AC Jaya Sukses",
   "tagline": "Retail, Distributor & Kontraktor AC",
   "deskripsi": "AC Jaya Sukses melayani penjualan, distribusi, dan instalasi AC. Lihat spesifikasi dan harga AC split dan inverter, lalu hubungi kami lewat WhatsApp.",
-  "tahunBerdiri": 2005,
   "fotoKantor": "/images/uploads/kantor.png",
   "telepon": "087780532429",
   "whatsapp": "6287780532429",
@@ -10,24 +9,6 @@
   "alamat": "Jl. BSD Raya Barat Ruko The ICON Business Park Blok C no. 7, Sampora, Kec. Cisauk, Kabupaten Tangerang, Banten 15345",
   "jamOperasional": "08.00–17.30 WIB",
   "mapsEmbed": "https://www.google.com/maps?q=-6.3146841,106.6518842&z=17&output=embed",
-  "statistik": [
-    {
-      "angka": "15+",
-      "label": "Tahun pengalaman"
-    },
-    {
-      "angka": "1.500+",
-      "label": "Proyek selesai"
-    },
-    {
-      "angka": "300+",
-      "label": "Mitra dealer"
-    },
-    {
-      "angka": "8",
-      "label": "Merek AC"
-    }
-  ],
   "merek": [
     "Daikin",
     "Gree",

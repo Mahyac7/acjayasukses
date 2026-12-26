@@ -5,9 +5,21 @@ import ProductCard from '../components/ProductCard.astro';
 import { KATEGORI } from '../content.config';
 import { situs, waLink, slugKategori } from '../lib/util';
 
-const unggulan = (await getCollection('produk', ({ data }) => data.tampil && data.unggulan))
+const semuaProduk = await getCollection('produk', ({ data }) => data.tampil);
+const unggulan = semuaProduk
+  .filter((p) => p.data.unggulan)
   .sort((a, b) => a.data.urutan - b.data.urutan)
   .slice(0, 8);
+
+// Statistik dihitung dari katalog, jadi selalu sesuai data produk
+const hargaAda = semuaProduk.map((p) => p.data.harga ?? 0).filter((h) => h > 0);
+const statistik = [
+  { angka: String(new Set(semuaProduk.map((p) => p.data.merek)).size), label: 'Merek AC' },
+  { angka: String(semuaProduk.length), label: 'Tipe AC' },
+  ...(hargaAda.length
+    ? [{ angka: `Rp${(Math.min(...hargaAda) / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 })} jt`, label: 'Harga mulai' }]
+    : []),
+];
 
 const layanan = [
   { icon: '🏠', judul: 'Retail', teks: 'Penjualan dan pemasangan AC untuk rumah dan tempat usaha.' },
@@ -32,7 +44,7 @@ const layanan = [
 
   <section class="stats">
     <div class="container stats-grid">
-      {situs.statistik.map((s) => (
+      {statistik.map((s) => (
         <div class="stat"><strong>{s.angka}</strong><span class="muted">{s.label}</span></div>
       ))}
     </div>
@@ -53,7 +65,7 @@ const layanan = [
       )}
       <div>
         <p class="eyebrow">Tentang Kami</p>
-        <h2>Berdiri sejak {situs.tahunBerdiri}</h2>
+        <h2>Toko AC di BSD, Kabupaten Tangerang</h2>
         <p class="muted">
           {situs.nama} adalah retail, distributor, dan kontraktor AC di Cisauk, Kabupaten Tangerang.
           Kami menyediakan AC split standard dan inverter dari {situs.merek.length} merek.
