@@ -12,7 +12,7 @@ const merekAda = [...new Set(produk.map((p) => p.data.merek))];
 const pkAda = [...new Set(produk.map((p) => p.data.kapasitas?.match(/^([\d,]+) PK/)?.[1]).filter((v): v is string => !!v))]
   .sort((a, b) => Number(a.replace(',', '.')) - Number(b.replace(',', '.')));
 ---
-<Base title="Katalog Produk" description="Katalog lengkap AC split, inverter, cassette, floor standing, ducting, VRV/VRF, chiller, dan ventilasi.">
+<Base title="Katalog Produk" description="Katalog AC split standard dan inverter dari berbagai merek.">
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumb"><a href="/">Beranda</a> / Produk</div>

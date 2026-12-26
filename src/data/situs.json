@@ -23,18 +23,18 @@
       "label": "Mitra dealer"
     },
     {
-      "angka": "15",
-      "label": "Merek resmi"
+      "angka": "8",
+      "label": "Merek AC"
     }
   ],
   "merek": [
     "Daikin",
-    "Panasonic",
-    "LG",
-    "Sharp",
     "Gree",
-    "Mitsubishi Electric",
-    "Samsung",
-    "Midea"
+    "Flife",
+    "Midea",
+    "Sharp",
+    "Hisense",
+    "Bestlife",
+    "Mitsubishi Heavy Duty"
   ]
 }
