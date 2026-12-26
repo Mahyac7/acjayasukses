@@ -8,13 +8,12 @@ import { situs, waLink, slugKategori } from '../lib/util';
 const unggulan = (await getCollection('produk', ({ data }) => data.tampil && data.unggulan))
   .sort((a, b) => a.data.urutan - b.data.urutan)
   .slice(0, 8);
-const pengalaman = new Date().getFullYear() - situs.tahunBerdiri;
 
 const layanan = [
-  { icon: '🏠', judul: 'Retail', teks: 'Penjualan AC untuk rumah dan usaha kecil, lengkap dengan instalasi rapi oleh teknisi berpengalaman.' },
-  { icon: '🚚', judul: 'Distributor & Supplier', teks: 'Harga kompetitif dan stok terjamin untuk dealer, toko elektronik, dan perusahaan.' },
-  { icon: '🏗️', judul: 'Proyek & Kontraktor', teks: 'Desain, pengadaan, dan instalasi sistem tata udara untuk proyek swasta maupun pemerintah.' },
-  { icon: '🔧', judul: 'Servis & Perawatan', teks: 'Cuci AC, isi freon, perbaikan, dan kontrak perawatan berkala untuk gedung.' },
+  { icon: '🏠', judul: 'Retail', teks: 'Penjualan dan pemasangan AC untuk rumah dan tempat usaha.' },
+  { icon: '🚚', judul: 'Distributor & Supplier', teks: 'Pasokan AC untuk dealer, toko, dan perusahaan.' },
+  { icon: '🏗️', judul: 'Proyek & Kontraktor', teks: 'Pengadaan dan instalasi AC untuk kebutuhan proyek.' },
+  { icon: '🔧', judul: 'Servis & Perawatan', teks: 'Cuci AC, pengecekan, dan perbaikan.' },
 ];
 ---
 <Base>
@@ -25,7 +24,7 @@ const layanan = [
       <p>{situs.deskripsi}</p>
       <div class="hero-actions">
         <a href="/produk/" class="btn">Lihat Katalog Produk</a>
-        <a href={waLink()} class="btn btn-outline" target="_blank" rel="noopener">Konsultasi Gratis</a>
+        <a href={waLink()} class="btn btn-outline" target="_blank" rel="noopener">Tanya via WhatsApp</a>
       </div>
     </div>
     <div class="hero-snow" aria-hidden="true">❄</div>
@@ -41,19 +40,24 @@ const layanan = [
 
   <section id="tentang" class="section">
     <div class="container grid grid-2">
-      <div class="about-visual">Foto kantor / gudang / tim</div>
+      <div class="about-visual">
+        <div>
+          <strong>{situs.nama}</strong>
+          <span>{situs.alamat}</span>
+          <span>{situs.jamOperasional}</span>
+        </div>
+      </div>
       <div>
         <p class="eyebrow">Tentang Kami</p>
-        <h2>Partner tata udara Anda sejak {situs.tahunBerdiri}</h2>
+        <h2>Berdiri sejak {situs.tahunBerdiri}</h2>
         <p class="muted">
-          Dengan pengalaman lebih dari {pengalaman} tahun, {situs.nama} memahami kebutuhan pendinginan di berbagai skala,
-          dari kamar tidur sampai gedung bertingkat. Kami bekerja sama dengan merek-merek AC terkemuka dan didukung teknisi bersertifikat.
+          {situs.nama} adalah retail, distributor, dan kontraktor AC di Cisauk, Kabupaten Tangerang.
+          Kami menyediakan AC split standard dan inverter dari {situs.merek.length} merek.
         </p>
         <ul class="checklist">
-          <li>Produk resmi bergaransi</li>
-          <li>Survei lokasi dan konsultasi gratis</li>
-          <li>Teknisi berpengalaman dan bersertifikat</li>
-          <li>Layanan purna jual yang responsif</li>
+          <li>Spesifikasi lengkap di setiap produk</li>
+          <li>Daftar harga per merek dan kapasitas</li>
+          <li>Pertanyaan dan penawaran lewat WhatsApp</li>
         </ul>
         <a href="/kontak/" class="btn">Hubungi Kami</a>
       </div>
@@ -64,8 +68,8 @@ const layanan = [
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Layanan</p>
-        <h2>Satu mitra untuk semua kebutuhan AC</h2>
-        <p class="muted">Kami melayani kebutuhan perorangan, dealer, hingga kontraktor proyek.</p>
+        <h2>Layanan kami</h2>
+        <p class="muted">Untuk perorangan, dealer, dan proyek.</p>
       </div>
       <div class="grid grid-4">
         {layanan.map((l) => (
@@ -124,7 +128,7 @@ const layanan = [
     <div class="container cta">
       <div>
         <h2>Butuh penawaran untuk proyek Anda?</h2>
-        <p>Kirim detail kebutuhan Anda, tim kami akan membalas di hari kerja yang sama.</p>
+        <p>Kirim detail kebutuhan Anda lewat WhatsApp.</p>
       </div>
       <a href={waLink(`Halo ${situs.nama}, saya ingin meminta penawaran untuk proyek AC.`)} class="btn btn-wa" target="_blank" rel="noopener">Chat WhatsApp</a>
     </div>
