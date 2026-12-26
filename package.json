@@ -7,11 +7,14 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/kecilkan-foto.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }

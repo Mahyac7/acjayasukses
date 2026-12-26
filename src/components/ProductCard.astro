@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import ProductImage from './ProductImage.astro';
 import { formatRupiah, slugKategori } from '../lib/util';
+import { fotoProduk } from '../lib/foto';
 
 interface Props {
   produk: CollectionEntry<'produk'>;
@@ -17,7 +18,7 @@ const d = produk.data;
   data-pk={d.kapasitas?.split(' PK')[0]}
   data-cari={`${d.nama} ${d.merek} ${d.kategori} ${d.kapasitas ?? ''}`.toLowerCase()}
 >
-  <ProductImage src={d.gambar} alt={d.nama} label={d.kategori} />
+  <ProductImage src={fotoProduk(produk)} alt={d.nama} label={d.merek} />
   <div class="product-body">
     <span class="badge">{d.kategori}</span>
     <h3>{d.nama}</h3>

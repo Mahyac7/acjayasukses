@@ -95,3 +95,23 @@ Tips:
 - Matikan **Tampilkan di website** untuk menyembunyikan produk tanpa menghapusnya.
 - Nyalakan **Tampilkan di beranda** untuk memasukkan produk ke bagian Produk Unggulan.
 - Nomor WhatsApp diubah di **Pengaturan Situs → Info Perusahaan & Kontak**.
+
+## Foto produk
+
+Satu foto dipakai untuk semua kapasitas dalam satu seri. Upload ke `public/images/uploads/` dengan nama berikut (`.jpg`, `.png`, atau `.webp`):
+
+| Seri | Nama file |
+| --- | --- |
+| Daikin Standard (FTC) | `daikin-ftc` |
+| Daikin Beta Inverter (FTKE) | `daikin-ftke` |
+| Daikin Alpha Inverter (FTKH) | `daikin-ftkh` |
+| Gree Deluxe Standard (GWC-N1A) | `gree-n1a` |
+| Gree Inverter F5S | `gree-f5s` |
+| Flife FLOO | `flife-floo` |
+| Midea MSFQ-CRN8 | `midea-crn8` |
+| Sharp Garuda (AH-BEY) | `sharp-bey` |
+| Hisense AN-CDG | `hisense-cdg` |
+| Bestlife QAR3 | `bestlife-qar3` |
+| Mitsubishi Heavy Duty SRK-CXP | `mhi-cxp` |
+
+Seri tanpa foto memakai ilustrasi AC. Foto yang diisi di kolom **Foto produk** di admin menggantikan foto seri untuk produk itu saja. Foto di atas 300 KB otomatis diperkecil saat deploy; file asli di repo tidak diubah. Pemetaan model ke seri ada di `src/lib/foto.ts`.
